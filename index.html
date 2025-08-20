@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Cheque Print</title>
+  <style>
+    body {
+      font-family: Arial;
+    }
+
+    .cheque {
+      width: 800px;
+      height: 350px;
+      border: 1px solid black;
+      padding: 20px;
+      margin: auto;
+      margin-top: 40px;
+    }
+
+    .row {
+      margin: 10px 0;
+    }
+
+    h3 {
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cheque">
+    <h3>CHEQUE</h3>
+    <div class="row"><b>Payment No:</b> <span id="paymentNumber"></span></div>
+    <div class="row"><b>Pay to:</b> <span id="vendorName"></span></div>
+    <div class="row"><b>Amount:</b> ₹<span id="amount"></span> (<span id="amountWords"></span>)</div>
+    <div class="row"><b>Date:</b> <span id="paymentDate"></span></div>
+    <div style="margin-top:40px;text-align:right;">Authorized Signatory</div>
+  </div>
+
+  <script>
+    // Parse query params (data passed from Zoho Books)
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById("paymentNumber").innerText = params.get("paymentNumber");
+    document.getElementById("vendorName").innerText = params.get("vendorName");
+    document.getElementById("amount").innerText = params.get("amount");
+    document.getElementById("amountWords").innerText = params.get("amountWords");
+    document.getElementById("paymentDate").innerText = params.get("paymentDate");
+
+    // Auto print
+    window.onload = () => window.print();
+  </script>
+</body>
+
+</html>
